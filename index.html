@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Data Sorting Visualization</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Student Data Sorting Visualization</h1>
+            <p class="description">Visualize different sorting algorithms applied to student data (Name: Marks). The algorithms are implemented in C and compiled to WebAssembly for browser execution.</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="control-panel">
+                <div class="control-group">
+                    <h2>Student Data</h2>
+                    <label for="studentData">Enter Student Data (Name:Marks, separated by commas):</label>
+                    <textarea id="studentData" rows="4">John:85,Alice:92,Bob:78,Emma:95,Michael:88,Sophia:79,William:90,Olivia:87,James:83,Isabella:91</textarea>
+                </div>
+                
+                <div class="control-group">
+                    <h2>Sorting Algorithm</h2>
+                    <label for="algorithm">Select Sorting Algorithm:</label>
+                    <select id="algorithm">
+                        <option value="bubble">Bubble Sort</option>
+                        <option value="selection">Selection Sort</option>
+                        <option value="insertion">Insertion Sort</option>
+                        <option value="merge">Merge Sort</option>
+                        <option value="quick">Quick Sort</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <h2>Sorting Order</h2>
+                    <label for="order">Select Sorting Order:</label>
+                    <select id="order">
+                        <option value="asc">Ascending (Low to High)</option>
+                        <option value="desc">Descending (High to Low)</option>
+                    </select>
+                </div>
+                
+                <div class="control-group">
+                    <h2>Visualization Speed</h2>
+                    <label for="speed">Animation Speed:</label>
+                    <select id="speed">
+                        <option value="fast">Fast</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="slow">Slow</option>
+                    </select>
+                </div>
+                
+                <div class="button-group">
+                    <button id="sortBtn" class="btn-primary">Sort Data</button>
+                    <button id="randomBtn" class="btn-secondary">Generate Random Data</button>
+                    <button id="resetBtn" class="btn-secondary">Reset</button>
+                </div>
+            </div>
+            
+            <div class="visualization">
+                <h2>Student Data Visualization</h2>
+                <div class="student-list" id="studentList">
+                    <!-- Student data will be displayed here -->
+                </div>
+                
+                <div class="sort-info" id="sortInfo">
+                    Select an algorithm and click "Sort Data" to begin.
+                </div>
+
+                <div class="performance-metrics" id="performanceMetrics">
+                    <!-- Performance metrics will be displayed here -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="algorithm-info">
+            <h2>Sorting Algorithms Information</h2>
+            <div class="info-grid">
+                <div class="info-card" data-algorithm="bubble">
+                    <h3>Bubble Sort</h3>
+                    <p><strong>Time Complexity:</strong> O(n²)</p>
+                    <p><strong>Space Complexity:</strong> O(1)</p>
+                    <p><strong>Stable:</strong> Yes</p>
+                    <p>Repeatedly steps through the list, compares adjacent elements and swaps them if they are in the wrong order.</p>
+                </div>
+                <div class="info-card" data-algorithm="selection">
+                    <h3>Selection Sort</h3>
+                    <p><strong>Time Complexity:</strong> O(n²)</p>
+                    <p><strong>Space Complexity:</strong> O(1)</p>
+                    <p><strong>Stable:</strong> No</p>
+                    <p>Finds the minimum element and places it at the beginning. Repeats for the remaining elements.</p>
+                </div>
+                <div class="info-card" data-algorithm="insertion">
+                    <h3>Insertion Sort</h3>
+                    <p><strong>Time Complexity:</strong> O(n²)</p>
+                    <p><strong>Space Complexity:</strong> O(1)</p>
+                    <p><strong>Stable:</strong> Yes</p>
+                    <p>Builds the final sorted array one item at a time by inserting each element in its correct position.</p>
+                </div>
+                <div class="info-card" data-algorithm="merge">
+                    <h3>Merge Sort</h3>
+                    <p><strong>Time Complexity:</strong> O(n log n)</p>
+                    <p><strong>Space Complexity:</strong> O(n)</p>
+                    <p><strong>Stable:</strong> Yes</p>
+                    <p>Divides the array into halves, sorts them, and then merges the sorted halves.</p>
+                </div>
+                <div class="info-card" data-algorithm="quick">
+                    <h3>Quick Sort</h3>
+                    <p><strong>Time Complexity:</strong> O(n log n) avg</p>
+                    <p><strong>Space Complexity:</strong> O(log n)</p>
+                    <p><strong>Stable:</strong> No</p>
+                    <p>Picks a pivot element and partitions the array around the pivot.</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Data Structures & Algorithms Project - Sorting Visualization</p>
+            <p>Note: This demonstration uses JavaScript implementations that simulate WebAssembly behavior.</p>
+        </footer>
+    </div>
+
+    <script src="js/wasm-simulator.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
